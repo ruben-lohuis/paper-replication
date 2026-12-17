@@ -1,0 +1,15 @@
+"Variable","N","Mean","SD"
+"Violation (SO2)",3532,0.217,2.202
+"Violation (COD)",3532,0.095,0.862
+"Violation (Overall)",3530,0.739,4.927
+"SO2 Concentration",641,135.159,981.966
+"COD Concentration",1200,57.646,69.125
+"Penalty (Gas)",3354,0.008,0.146
+"Penalty (Water)",3340,0.001,0.055
+"Penalty (All)",3356,0.009,0.156
+"Frequent Violator",1976,0.056,0.229
+"Mining Industry",2066,0.024,0.154
+"Manufacturing & Powerplants",2066,0.73,0.444
+"Power Plants",2066,0.12,0.325
+"Sewage Treatment Plants",2066,0.166,0.372
+"Others",2066,0.08,0.272
