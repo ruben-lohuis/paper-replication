@@ -1,46 +1,6 @@
 ## ---------------------------------------------------------------------------
 ## EXTENSION: Table "Change in violation rates since start of experiment"
 ##
-## Replication of Buntaine, Greenstone, He, Liu, Wang & Zhang (2024), "Does the
-## Squeaky Wheel Get More Grease?", AER 114(3): 815-850 -- extension for
-## Mini Conference 3 (floor effect).
-##
-## THE APPROACH (and where each step is in this script)
-##  1. Split firms into bins by their number of violation-days before the
-##     experiment (weeks 14-19): 0 | 1 | 2 | 3+                      (section 1)
-##  2. Measure how much each bin's violation rate changed since the start of the
-##     experiment                                                    (section 1-2)
-##  3. Compare firms assigned to public appeals (T2) with the control firms OF THE
-##     SAME BIN: Effect = change of Public - change of Control       (section 2)
-##  4. Express that effect in absolute terms (probability points per day) and in
-##     relative terms (as % of the control group's violation rate after the
-##     start)                                                        (section 2-3)
-##
-## HYPOTHESIS: if it is only a floor effect (arithmetic), then
-##   * the ABSOLUTE effect grows with the bin (more violations = more to cut), but
-##   * the RELATIVE effect stays similar across bins.
-## Read down the last two columns of the table.
-##
-## Table layout (Table 4 Panel C look: estimate, SE in parentheses below, title on
-## top, notes at the bottom):
-##   Bin | Change since start: Control, Public | Effect (Public - Control): Absolute, Relative
-##
-## CAUTIONS
-##  * Control's change is regression to the mean (bins are defined from the
-##    pre-period outcome); that is why the effect compares Public with Control of
-##    the SAME bin.
-##  * This is a plain before/after comparison of two groups (no fixed effects), so
-##    it differs slightly from the regression version (extension_A_bins_regressions.R).
-##    Firms are weighted equally here (the regression weights by days observed).
-##  * Check the baseline rates in the table notes. If Public started above Control
-##    within a bin, Public has more to regress, which flatters the effect. Since
-##    treatment was randomised the gap is chance, but the 3+ bin is small.
-##  * Relative effect SE: delta method, clustered by prefecture, ignoring the
-##    (small) covariance between the effect and the control rate -> approximate.
-##  * Relative effect is relative to the CONTROL group's average rate after the
-##    start (what the treated firms would otherwise have had), as in
-##    extension_A_bins_regressions.R.
-##
 ## Stand-alone: loads only the 6 columns it needs, so it runs in seconds.
 ## Keep GROUP_BREAKS / GROUP_LABELS the same as in extension_event_study_groups.R.
 ##

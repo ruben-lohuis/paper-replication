@@ -2,67 +2,6 @@
 ## EXTENSION A (steps 1, 2 and 4): Is the stronger response of frequent
 ## violators a "floor effect", or do they really respond more to appeals?
 ##
-## Replication of Buntaine, Greenstone, He, Liu, Wang & Zhang (2024), "Does the
-## Squeaky Wheel Get More Grease?", AER 114(3): 815-850 -- extension for
-## Mini Conference 3. (Step 3, the event study by group, is in
-## code/extension_event_study_groups.R, which uses the same four groups.)
-##
-## THE QUESTION
-## Table 4 Panel C: appeals reduce violations much more for firms that violated
-## before the experiment. Footnote 28 says this may be mechanical -- a firm that
-## violates 20 days has 20 days to cut, a firm that never violates has none.
-## The same percentage cut would then look 20 times bigger in "points".
-##
-## THE IDEA
-## 1. Sort firms by their number of violation days in the six pre-experiment
-##    weeks (14-19): 0 | 1 | 2 | 3+ days. (Violation day = the data's own
-##    firm-day dummy `count`: 1 if the daily average of ANY monitored pollutant
-##    exceeded its standard that day.)
-## 2. Within each group, compare treated with control firms of the SAME group
-##    (so mean reversion, which affects both, cancels out).
-## 3. Report the effect in two ways:
-##      points    the change in the daily probability of a violation
-##      relative  100 * effect / (control group's post-period violation rate)
-##                = "percent of what this group would otherwise have violated"
-##    Floor effect  -> the points differ a lot between groups, the percentages
-##                     are similar.
-##    Real extra responsiveness -> the percentages are bigger for frequent violators.
-##
-## THE REGRESSION (the authors' Table 3, column (b), run separately per group)
-##   count_it = b1 T1_i x Post_t + b2 T2_i x Post_t + firm FE + province-by-day FE + e_it
-##   SEs clustered two-way by prefecture (city_id1) and week; 90% CIs.
-## Three fixed-effect versions are run (FE_SPECS below):
-##   authors         firm FE + province-by-day FE         (Table 3 col. b; the main one)
-##   like_with_like  firm FE + province x intensity-type x day FE
-##                   (step 4: T2 firms sit mostly in HIGH-intensity prefectures and
-##                    control firms mostly in LOW ones; this compares firms only
-##                    within the same province AND the same intensity type)
-##   day_only        firm FE + day FE                      (Table 3 col. a)
-## Each group is its own regression, which is the same as letting every group have
-## its own time pattern -- needed because frequent violators fall by themselves.
-##
-## CAUTIONS
-##  * Groups are small: 72-179 control firms in the 1/2/3+ groups. "No difference"
-##    between groups is weak evidence of "the same". Read the confidence intervals.
-##  * The relative CI uses the delta method, with the control rate's own sampling
-##    error (clustered by prefecture) but WITHOUT the (small) covariance between the
-##    effect and that rate. Treat the relative CIs as approximate.
-##  * T1 (private appeals) has little effect on the main outcome; T2 is the one
-##    to watch.
-##  * Appeals only follow violations, so a firm with more violations gets more
-##    appeals: "floor" and "dose" are tangled together.
-##
-## SANITY CHECK: the "All firms" rows with the "authors" FE should reproduce
-## Table 3 column (1b): T1 about -0.002, T2 about -0.006.
-##
-## Output (result/):
-##   ext_A_bins_regressions.csv           all estimates, long format (write.csv2:
-##                                        semicolon + decimal comma)
-##   Figure_ext_A_bins_<spec>.png / .pdf  points and percent effects by group
-##
-## Run time: 15 regressions on up to 7 million firm-days. Expect roughly 10-20
-## minutes on a 16 GB M1 (not timed). The data are loaded once, with only the
-## columns needed.
 ## Usage: open "Replication Paper.Rproj", then source("code/extension_A_bins_regressions.R")
 ## ---------------------------------------------------------------------------
 

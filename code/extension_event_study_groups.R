@@ -1,55 +1,6 @@
 ## ---------------------------------------------------------------------------
 ## EXTENSION: Figure-3-style event studies by baseline-violation group
 ##
-## Replication of Buntaine, Greenstone, He, Liu, Wang & Zhang (2024), "Does the
-## Squeaky Wheel Get More Grease?", AER 114(3): 815-850 -- extension for
-## Mini Conference 3.
-##
-## Figure 3 of the paper shows one event study per treatment arm for ALL firms.
-## Here we repeat exactly that regression separately for groups of firms that
-## differ in their violation history BEFORE the experiment, and draw the groups
-## as separate lines in the same panel.
-##
-## Regression (one per group g and arm; arm = T1 "private" or T2 "public"):
-##   count_it = sum_{k != 20} beta_k * (Arm_i x 1[week = k]) + firm FE + week FE + e_it
-## estimated on the firms of group g that are in the arm or in the control.
-## SEs clustered two-way by prefecture (city_id1) and week; 90% CIs.
-##
-## Groups (set GROUP_BREAKS / GROUP_LABELS below to change them):
-##   number of violation days in the pre-experiment weeks (weeks 14-19)
-##   0 days | 1 day | 2 days | 3+ days
-##
-## TWO WAYS TO NORMALISE THE LINES (both come from the SAME regressions)
-##   ref20    beta_k is measured relative to week 20 (the RCT start week) -- this
-##            is exactly Figure 3 of the paper.
-##   premean  beta_k is measured relative to the AVERAGE of the six pre-weeks
-##            (14-19): beta_k - mean(beta_14..beta_19). The standard errors come
-##            from the full covariance matrix of the regression, so they are exact.
-## Why both? A single reference week is noisy, and the noise is shared by every
-## coefficient of the line. For all firms this hardly matters; for small groups
-## with many violations (the "2 days" and "3+ days" groups have only ~70-90 control firms) the
-## whole line can shift up or down. premean is the more robust choice for the
-## small groups; ref20 reproduces the authors' figure. The "All firms" line is
-## there as a sanity check: under ref20 it must look like the authors' Figure 3.
-##
-## TWO SCALES
-##   absolute  the change in the daily probability of a violation
-##   relative  100 * beta_k / (mean daily violation rate of the group's CONTROL
-##             firms in the post period) -> "percent of what this group would
-##             otherwise have violated". The denominator is treated as fixed,
-##             so the relative CIs ignore its (small) sampling uncertainty.
-##
-## HOW TO READ THE LINES -- two cautions
-##  1. The groups are defined from the pre-period OUTCOME. For the "0 days"
-##     group the pre-period rate is zero for everybody by construction, so its
-##     pre-period coefficients are flat and say nothing about pre-trends.
-##     For the other groups, treated and control firms are selected in the same
-##     way, so the pre-period coefficients are a valid balance check -- but
-##     the groups are small (see the firm counts in the caption).
-##  2. Mean reversion: high-violation firms improve even without treatment.
-##     That is why every line is a TREATED-minus-CONTROL difference within the
-##     same group, never a before/after change.
-##
 ## Output (result/), for ref in {ref20, premean}:
 ##   Figure_ext_event_groups_absolute_<ref>.png / .pdf   lines per group, absolute
 ##   Figure_ext_event_groups_relative_<ref>.png / .pdf   lines per group, % of control

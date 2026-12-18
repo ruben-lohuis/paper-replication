@@ -1,35 +1,6 @@
 ## ---------------------------------------------------------------------------
 ## EXTENSION: Development of the public-appeal effect over the weeks, by bin
 ##
-## Replication of Buntaine, Greenstone, He, Liu, Wang & Zhang (2024), "Does the
-## Squeaky Wheel Get More Grease?", AER 114(3): 815-850 -- extension for
-## Mini Conference 3 (floor effect).
-##
-## What the figure shows
-##   * only public appeals (T2) vs. control firms of the SAME bin of past violation-days
-##   * only the RELATIVE effect: the weekly effect as % of the bin's control firms'
-##     average violation rate after the start of the experiment
-##   * dots = the individual weekly estimates (weeks before the start included)
-##   * line + band = loess smoother (geom_smooth) of the weekly estimates since the
-##     start of the experiment, one per bin
-## If it is only a floor effect, the bins' lines should lie in the same range, even
-## though the absolute effects differ a lot.
-##
-## Needs result/ext_event_study_groups.csv, which is written by
-## code/extension_event_study_groups.R -- run that script first. This script does
-## no estimation, so it runs in seconds.
-##
-## HOW TO READ IT
-##  * Weeks are measured in weeks since the start of the experiment (0 = start week).
-##    The weekly effects are expressed relative to the average of the six pre-weeks
-##    (the "premean" reference of the event-study script), so the weeks before the
-##    start scatter around zero by construction. For the 0-day bin they are exactly
-##    zero (nobody violated before the start).
-##  * The smoother is fitted to the weekly dots since the start only. Its band shows
-##    how well a smooth curve fits the weekly scatter; it is NOT the sampling
-##    uncertainty of each weekly estimate (those intervals are in the event-study
-##    figures Figure_ext_event_groups_*). Small bins have noisy dots and wide bands.
-##
 ## Output (result/):
 ##   Figure_ext_event_public_relative_overlay.png / .pdf   all bins in one panel
 ##   Figure_ext_event_public_relative_facets.png / .pdf    one panel per bin (easier to read)
