@@ -1,9 +1,11 @@
 ## ---------------------------------------------------------------------------
 ## EXTENSION: Table "Change in violation rates since start of experiment"
-##
+
+
 ## Stand-alone: loads only the 6 columns it needs, so it runs in seconds.
 ## Keep GROUP_BREAKS / GROUP_LABELS the same as in extension_event_study_groups.R.
-##
+
+
 ## Output (result/): table_ext_change_violation_rates.html  (the table)
 ##                   table_ext_change_violation_rates.csv   (all numbers, one row per bin;
 ##                       includes the change relative to each group's OWN pre-rate, relown_*;

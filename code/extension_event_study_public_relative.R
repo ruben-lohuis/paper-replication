@@ -1,6 +1,7 @@
 ## ---------------------------------------------------------------------------
 ## EXTENSION: Development of the public-appeal effect over the weeks, by bin
-##
+
+
 ## Output (result/):
 ##   Figure_ext_event_public_relative_overlay.png / .pdf   all bins in one panel
 ##   Figure_ext_event_public_relative_facets.png / .pdf    one panel per bin (easier to read)

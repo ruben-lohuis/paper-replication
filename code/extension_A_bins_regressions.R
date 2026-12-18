@@ -1,7 +1,8 @@
 ## ---------------------------------------------------------------------------
 ## EXTENSION A (steps 1, 2 and 4): Is the stronger response of frequent
 ## violators a "floor effect", or do they really respond more to appeals?
-##
+
+
 ## Usage: open "Replication Paper.Rproj", then source("code/extension_A_bins_regressions.R")
 ## ---------------------------------------------------------------------------
 

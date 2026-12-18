@@ -1,13 +1,15 @@
 ## ---------------------------------------------------------------------------
 ## EXTENSION: Figure-3-style event studies by baseline-violation group
-##
+
+
 ## Output (result/), for ref in {ref20, premean}:
 ##   Figure_ext_event_groups_absolute_<ref>.png / .pdf   lines per group, absolute
 ##   Figure_ext_event_groups_relative_<ref>.png / .pdf   lines per group, % of control
 ##   Figure_ext_event_groups_facets_<ref>.png / .pdf     one panel per group (absolute)
 ##   ext_event_study_groups.csv                          all coefficients, long format
 ##                                                       (write.csv2: semicolon + decimal comma)
-##
+
+
 ## Run time: about as long as Figure 3 times the number of groups (the data are
 ## split by group, so memory is not an issue on 16 GB).
 ## Usage: open "Replication Paper.Rproj", then source("code/extension_event_study_groups.R")
