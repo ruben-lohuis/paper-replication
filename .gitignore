@@ -2,3 +2,8 @@
 .Rhistory
 .RData
 .Ruserdata
+data/
+*.dta
+.DS_Store
+Claude outputs/
+practice/
